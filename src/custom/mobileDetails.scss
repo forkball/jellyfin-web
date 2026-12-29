@@ -1,0 +1,26 @@
+// On phones the title sits next to the poster, so line it up with the poster instead of centering it.
+// The ratings get their own line, otherwise only the last one drops to the next line.
+@media all and (max-width: 32em) {
+    .layout-mobile .infoWrapper {
+        .parentName,
+        .itemName,
+        .itemMiscInfo {
+            justify-content: flex-start;
+            text-align: start;
+        }
+
+        .itemMiscInfo-primary {
+            // An empty full-width item that ends the first line
+            &::after {
+                content: "";
+                order: 1;
+                flex-basis: 100%;
+            }
+
+            .starRatingContainer,
+            .mediaInfoCriticRating {
+                order: 2;
+            }
+        }
+    }
+}
