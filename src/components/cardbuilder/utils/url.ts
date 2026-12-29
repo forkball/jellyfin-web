@@ -2,6 +2,7 @@ import { Api } from '@jellyfin/sdk';
 import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
 import { getImageApi } from '@jellyfin/sdk/lib/utils/api/image-api';
 
+import { getSharedImageSize } from 'custom/imageSize';
 import { ItemDto } from 'types/base/models/item-dto';
 import { CardOptions } from 'types/cardOptions';
 
@@ -161,9 +162,7 @@ export function getCardImageUrl({
             itemId,
             imgType,
             {
-                // Dimensions must be rounded or the API will reject the request
-                fillHeight: height ? Math.ceil(height * dpr) : undefined,
-                fillWidth: width ? Math.ceil(width * dpr) : undefined,
+                ...getSharedImageSize(width, height, dpr),
                 quality: 96,
                 tag: imgTag
             }

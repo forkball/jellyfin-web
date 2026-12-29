@@ -4,6 +4,9 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import * as userSettings from '../../scripts/settings/userSettings';
 
+/** How far outside the viewport images start loading, in pixels. */
+const LOAD_AHEAD = 600;
+
 const imageStyle: React.CSSProperties = {
     position: 'absolute',
     top: 0,
@@ -64,6 +67,7 @@ const Image: FC<ImageProps> = ({
                 key={imgUrl}
                 src={imgUrl}
                 decoding='async'
+                threshold={LOAD_AHEAD}
                 style={{
                     ...imageStyle,
                     objectFit: containImage ? 'contain' : 'cover',
