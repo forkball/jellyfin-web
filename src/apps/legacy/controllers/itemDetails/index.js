@@ -20,6 +20,7 @@ import itemHelper from 'components/itemHelper';
 import mediaInfo from 'components/mediainfo/mediainfo';
 import layoutManager from 'components/layoutManager';
 import 'custom/episodeList.scss';
+import 'custom/mobileDetails.scss';
 import listView from 'components/listview/listview';
 import loading from 'components/loading/loading';
 import ItemDetailsMetadataList from 'components/itemDetails/ItemDetailsMetadataList';
