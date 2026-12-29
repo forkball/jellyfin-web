@@ -1,0 +1,97 @@
+// Give the episodes of a season more room. TV mode has its own layout.
+html:not(.layout-tv) .listItem-largeImage[data-type='Episode'] {
+    padding: 1.1em 0;
+
+    .listItemImage-large {
+        width: clamp(8em, 20vw, 18em);
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 0.6em;
+        overflow: hidden;
+    }
+
+    .listItemBody {
+        padding: 0 1.5em;
+    }
+
+    .listItemBodyText {
+        padding: 0;
+        line-height: 1.5;
+    }
+
+    .listItemMediaInfo {
+        margin-top: 0.2em;
+    }
+
+    // Shorten long descriptions, the whole text is on the details page
+    .listItem-overview,
+    .listItem-bottomoverview {
+        margin-top: 0.5em;
+
+        bdi {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .listItem-bottomoverview {
+        margin: 0.8em 0 0;
+        line-height: 1.5;
+    }
+
+    .listViewUserDataButtons {
+        display: flex;
+        flex-shrink: 0;
+        gap: 0.4em;
+    }
+
+    @media (max-width: 50em) {
+        .listItemBody {
+            padding: 0 0.8em;
+        }
+
+        .listViewUserDataButtons {
+            gap: 0;
+        }
+    }
+}
+
+// The theme keeps the right half of the details page free for the background image, which leaves
+// too little room for episodes. This is the theme's right padding, less the padding on the left.
+.layout-desktop #listChildrenCollapsible:has(.listItem[data-type='Episode']) {
+    margin-right: -45dvw;
+    position: relative;
+    isolation: isolate;
+
+    // Fade out the background image, so that the text stays readable on a bright one
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -5em -5dvw 0;
+        z-index: -1;
+        background: linear-gradient(to bottom, transparent, var(--jf-palette-background-default, #101010) 7em);
+        opacity: 0.88;
+        pointer-events: none;
+    }
+
+    .itemsContainer {
+        padding-right: 0;
+    }
+
+    // Keep lines at a comfortable length
+    .listItem-overview {
+        max-width: 55em;
+    }
+}
+
+// Keep the description above the fade behind the episodes
+.layout-desktop .itemDetailPage .detailSectionContent {
+    position: relative;
+    z-index: 1;
+}

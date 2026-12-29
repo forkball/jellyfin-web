@@ -19,6 +19,7 @@ import itemContextMenu from 'components/itemContextMenu';
 import itemHelper from 'components/itemHelper';
 import mediaInfo from 'components/mediainfo/mediainfo';
 import layoutManager from 'components/layoutManager';
+import 'custom/episodeList.scss';
 import listView from 'components/listview/listview';
 import loading from 'components/loading/loading';
 import ItemDetailsMetadataList from 'components/itemDetails/ItemDetailsMetadataList';
@@ -1454,12 +1455,11 @@ function renderChildren(page, item) {
                     items: result.Items,
                     showIndexNumber: false,
                     enableOverview: true,
-                    enablePlayedButton: !layoutManager.mobile,
-                    infoButton: !layoutManager.mobile,
+                    enableRatingButton: false,
                     imageSize: 'large',
                     enableSideMediaInfo: false,
                     highlight: false,
-                    action: !layoutManager.desktop ? 'link' : 'none',
+                    action: ItemAction.Link,
                     imagePlayButton: true,
                     includeParentInfoInTitle: false
                 });
