@@ -17,7 +17,7 @@ import { getPlaylistApi } from '@jellyfin/sdk/lib/utils/api/playlist-api';
 import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
 import { getLiveTvApi } from '@jellyfin/sdk/lib/utils/api/live-tv-api';
 import { getUserDataApi } from '@jellyfin/sdk/lib/utils/api/user-data-api';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { queryOptions, useMutation, useQuery } from '@tanstack/react-query';
 import datetime from 'scripts/datetime';
 
 import { type JellyfinApiContext, useApi } from './useApi';
@@ -358,14 +358,14 @@ const fetchGetItemsViewByType = async (
     return {};
 };
 
-export const useGetItemsViewByType = (
+export const getItemsViewByTypeQuery = (
+    currentApi: JellyfinApiContext,
     viewType: LibraryTab | undefined,
     parentId: ParentId,
     itemType: BaseItemKind[] = [],
     libraryViewSettings: LibraryViewSettings
-) => {
-    const currentApi = useApi();
-    return useQuery({
+) => (
+    queryOptions({
         queryKey: [
             'User',
             currentApi.user?.Id,
@@ -386,10 +386,22 @@ export const useGetItemsViewByType = (
                 itemType,
                 libraryViewSettings!,
                 { signal }
-            ),
+            )
+    })
+);
+
+export const useGetItemsViewByType = (
+    viewType: LibraryTab | undefined,
+    parentId: ParentId,
+    itemType: BaseItemKind[] = [],
+    libraryViewSettings: LibraryViewSettings
+) => {
+    const currentApi = useApi();
+    return useQuery({
+        ...getItemsViewByTypeQuery(currentApi, viewType, parentId, itemType, libraryViewSettings),
         refetchOnWindowFocus: false,
         enabled: !!currentApi.api && !!currentApi.user?.Id
-            && viewType
+            && !!viewType
             && [
                 LibraryTab.Movies,
                 LibraryTab.Favorites,

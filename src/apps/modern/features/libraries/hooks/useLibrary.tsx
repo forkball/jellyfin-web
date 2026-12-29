@@ -4,6 +4,7 @@ import React, { type FC, type PropsWithChildren, createContext, useContext, useM
 import { useLocation } from 'react-router-dom';
 import { useLocalStorage } from 'usehooks-ts';
 
+import { usePrefetchNextPage } from 'custom/usePrefetchNextPage';
 import useCurrentTab from 'hooks/useCurrentTab';
 import { useGetItemsViewByType } from 'hooks/useFetchItems';
 import { ItemDtoQueryResult } from 'types/base/models/item-dto-query-result';
@@ -58,6 +59,15 @@ export const LibraryProvider: FC<PropsWithChildren<unknown>> = ({ children }) =>
         content?.itemType,
         viewSettings
     );
+
+    usePrefetchNextPage({
+        enabled: itemsResult.isSuccess && !!content?.isPaginationEnabled,
+        viewType,
+        parentId: libraryId,
+        itemType: content?.itemType,
+        settings: viewSettings,
+        total: itemsResult.data?.TotalRecordCount ?? 0
+    });
 
     const state = useMemo(() => ({
         ...DEFAULT_LIBRARY_STATE,
