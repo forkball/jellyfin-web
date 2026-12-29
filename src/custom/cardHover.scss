@@ -11,3 +11,7 @@
 .card .cardOverlayContainer .cardOverlayButton.paper-icon-button-light {
     color: #fff;
 }
+
+.cardBox.itemAction:not([data-action='none']) {
+    cursor: pointer;
+}

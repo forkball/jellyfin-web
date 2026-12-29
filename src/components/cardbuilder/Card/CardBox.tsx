@@ -2,6 +2,7 @@ import React, { type FC } from 'react';
 
 import layoutManager from 'components/layoutManager';
 import { ItemAction } from 'constants/itemAction';
+import { getCardBoxAction } from 'custom/cardClick';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { CardOptions } from 'types/cardOptions';
 
@@ -38,7 +39,7 @@ const CardBox: FC<CardBoxProps> = ({
     overlayText
 }) => {
     return (
-        <div className={className}>
+        <div {...getCardBoxAction(className, action)}>
             <div className='cardScalable'>
                 <div className={`cardPadder cardPadder-${shape}`}></div>
                 <CardContent

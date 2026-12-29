@@ -9,6 +9,7 @@ import { PersonKind } from '@jellyfin/sdk/lib/generated-client/models/person-kin
 import escapeHtml from 'escape-html';
 
 import { ItemAction } from 'constants/itemAction';
+import { getCardBoxAction } from 'custom/cardClick';
 import browser from 'scripts/browser';
 import datetime from 'scripts/datetime';
 import dom from 'utils/dom';
@@ -889,7 +890,8 @@ function buildCard(index, item, apiClient, options) {
         });
     }
 
-    cardImageContainerOpen = `<div class="${cardBoxClass}"><div class="${cardScalableClass}"><div class="cardPadder cardPadder-${shape}">${cardPadderIcon}</div>${cardImageContainerOpen}`;
+    const cardBoxAction = getCardBoxAction(cardBoxClass, action);
+    cardImageContainerOpen = `<div class="${cardBoxAction.className}" data-action="${cardBoxAction['data-action'] ?? ItemAction.None}"><div class="${cardScalableClass}"><div class="cardPadder cardPadder-${shape}">${cardPadderIcon}</div>${cardImageContainerOpen}`;
     cardBoxClose = '</div>';
     cardScalableClose = '</div>';
 
