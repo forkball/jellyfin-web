@@ -9,6 +9,7 @@ import { getBackdropShape, getPortraitShape, getSquareShape } from 'components/c
 import focusManager from 'components/focusManager';
 import layoutManager from 'components/layoutManager';
 import { appRouter } from 'components/router/appRouter';
+import { addFavoritesEmptyState } from 'custom/favorites/emptyState';
 import dom from 'utils/dom';
 import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/jellyfin-apiclient';
@@ -330,6 +331,8 @@ function createSections(instance, elem, apiClient) {
         itemsContainer.getItemsHtml = getItemsHtmlFn(sections[i]).bind(instance);
         itemsContainer.parentContainer = dom.parentWithClass(itemsContainer, 'verticalSection');
     }
+
+    addFavoritesEmptyState(elem);
 }
 
 class FavoritesTab {
@@ -374,6 +377,7 @@ class FavoritesTab {
             elem.fetchData = null;
             elem.getItemsHtml = null;
             elem.parentContainer = null;
+            elem.afterRefresh = null;
         }
 
         this.sectionsContainer = null;

@@ -1,0 +1,28 @@
+// Shown in the middle of a page that has no items: Favorites and Watchlist
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 0 2em;
+    text-align: center;
+
+    &.hide {
+        display: none;
+    }
+
+    h2 {
+        margin: 0.6em 0 0.3em;
+    }
+
+    p {
+        margin: 0;
+        opacity: 0.75;
+    }
+}
+
+.emptyState-icon {
+    font-size: 4em;
+    opacity: 0.6;
+}

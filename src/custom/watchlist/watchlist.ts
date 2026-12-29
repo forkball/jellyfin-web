@@ -8,7 +8,8 @@ export const WatchlistText = {
     Add: 'Add to watchlist',
     Remove: 'Remove from watchlist',
     Watched: 'Watched',
-    Empty: 'Nothing here yet. Use the bookmark button on a movie or show to add it.',
+    EmptyTitle: 'Nothing on your watchlist yet',
+    Empty: 'Use the bookmark button on a movie or show to add it here.',
     AllWatched: 'You have watched everything on your list.',
     Error: 'Your watchlist could not be loaded.'
 };
