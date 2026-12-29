@@ -4,6 +4,8 @@ import React, { type FC, type PropsWithChildren, createContext, useContext, useM
 import { useLocation } from 'react-router-dom';
 import { useLocalStorage } from 'usehooks-ts';
 
+import layoutManager from 'components/layoutManager';
+import { canJumpToLetter, isContinuousView } from 'custom/continuousGrid/viewRules';
 import { usePrefetchNextPage } from 'custom/usePrefetchNextPage';
 import useCurrentTab from 'hooks/useCurrentTab';
 import { useGetItemsViewByType } from 'hooks/useFetchItems';
@@ -21,6 +23,8 @@ interface LibraryState {
     collectionType?: CollectionType;
     content?: LibraryTabContent;
     isLibraryPath: boolean;
+    /** True if the view scrolls through all items instead of using pages */
+    isContinuous?: boolean;
     id?: string;
     itemsResult?: UseQueryResult<ItemDtoQueryResult | undefined, Error>;
     viewSettings?: LibraryViewSettings;
@@ -48,10 +52,20 @@ export const LibraryProvider: FC<PropsWithChildren<unknown>> = ({ children }) =>
 
     // Local storage requires the view type to be known upfront so default to movies if unknown
     const settingsViewType = viewType ?? LibraryTab.Movies;
-    const [viewSettings, setViewSettings] = useLocalStorage<LibraryViewSettings>(
+    const [savedViewSettings, setViewSettings] = useLocalStorage<LibraryViewSettings>(
         getSettingsKey(settingsViewType, settingsKey),
         getDefaultLibraryViewSettings(settingsViewType)
     );
+
+    const isContinuous = isContinuousView(viewType, savedViewSettings, !!content?.isPaginationEnabled, layoutManager.tv);
+    const viewSettings = useMemo(() => {
+        if (!isContinuous) return savedViewSettings;
+        return {
+            ...savedViewSettings,
+            StartIndex: 0,
+            Alphabet: canJumpToLetter(viewType, savedViewSettings) ? undefined : savedViewSettings.Alphabet
+        };
+    }, [isContinuous, savedViewSettings, viewType]);
 
     const itemsResult = useGetItemsViewByType(
         viewType,
@@ -61,7 +75,7 @@ export const LibraryProvider: FC<PropsWithChildren<unknown>> = ({ children }) =>
     );
 
     usePrefetchNextPage({
-        enabled: itemsResult.isSuccess && !!content?.isPaginationEnabled,
+        enabled: !isContinuous && itemsResult.isSuccess && !!content?.isPaginationEnabled,
         viewType,
         parentId: libraryId,
         itemType: content?.itemType,
@@ -73,12 +87,13 @@ export const LibraryProvider: FC<PropsWithChildren<unknown>> = ({ children }) =>
         ...DEFAULT_LIBRARY_STATE,
         collectionType,
         isLibraryPath: isLibPath,
+        isContinuous,
         id,
         content,
         viewSettings,
         setViewSettings,
         itemsResult
-    }), [collectionType, isLibPath, id, content, viewSettings, setViewSettings, itemsResult]);
+    }), [collectionType, isLibPath, isContinuous, id, content, viewSettings, setViewSettings, itemsResult]);
 
     return (
         <LibraryContext.Provider value={state}>

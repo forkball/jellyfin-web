@@ -407,6 +407,8 @@ function onContainerClick(e) {
     if (selectedItems.length) {
         const card = dom.parentWithClass(target, 'card');
         if (card) {
+            // Cards rendered after the selection started do not have a panel yet
+            showSelection(card, false, false);
             const itemSelectionPanel = card.querySelector('.itemSelectionPanel');
             if (itemSelectionPanel) {
                 return onItemSelectionPanelClick(e, itemSelectionPanel);

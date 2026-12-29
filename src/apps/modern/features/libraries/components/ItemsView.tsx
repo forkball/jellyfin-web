@@ -1,8 +1,9 @@
 import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
 import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
 import Box from '@mui/material/Box';
+import { useQueryClient } from '@tanstack/react-query';
 import classNames from 'classnames';
-import React, { type FC, SetStateAction, useCallback, useMemo } from 'react';
+import React, { type FC, SetStateAction, useCallback, useMemo, useRef } from 'react';
 
 import { useLibrary } from 'apps/modern/features/libraries/hooks/useLibrary';
 import { getDefaultLibraryViewSettings } from 'apps/modern/features/libraries/utils/settings';
@@ -11,6 +12,9 @@ import { CardShape } from 'components/cardbuilder/utils/shape';
 import NoItemsMessage from 'components/common/NoItemsMessage';
 import Lists from 'components/listview/List/Lists';
 import Loading from 'components/loading/LoadingComponent';
+import ContinuousGrid from 'custom/continuousGrid/ContinuousGrid';
+import { useLetterJump } from 'custom/continuousGrid/useLetterJump';
+import { canJumpToLetter } from 'custom/continuousGrid/viewRules';
 import { ItemAction } from 'constants/itemAction';
 import ItemsContainer from 'elements/emby-itemscontainer/ItemsContainer';
 import { useApi } from 'hooks/useApi';
@@ -27,6 +31,7 @@ const ItemsView: FC = () => {
         id: parentId,
         collectionType,
         content,
+        isContinuous,
         itemsResult,
         viewSettings,
         setViewSettings
@@ -55,6 +60,13 @@ const ItemsView: FC = () => {
     const allItemsQueryKey = useMemo(() => ['User', user?.Id, 'Items'], [user?.Id]);
     // The query key for all views for the current parent item.
     const allViewsQueryKey = useMemo(() => [...allItemsQueryKey, parentId, 'ViewByType'], [allItemsQueryKey, parentId]);
+
+    const queryClient = useQueryClient();
+    const refetchItems = itemsResult?.refetch;
+    const reloadItems = useCallback(() => {
+        // A continuous view has several pages loaded at once
+        void (isContinuous ? queryClient.invalidateQueries({ queryKey: allViewsQueryKey }) : refetchItems?.());
+    }, [allViewsQueryKey, isContinuous, queryClient, refetchItems]);
 
     const getListOptions = useCallback(() => {
         const listOptions: ListOptions = {
@@ -156,6 +168,18 @@ const ItemsView: FC = () => {
         viewType
     ]);
 
+    const total = itemsResult?.data?.TotalRecordCount ?? 0;
+    const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
+    const scrollToIndex = useCallback((index: number) => scrollToIndexRef.current?.(index), []);
+    const jumpToLetter = useLetterJump({
+        viewType,
+        parentId,
+        itemType: content?.itemType,
+        settings: libraryViewSettings,
+        total,
+        scrollToIndex
+    });
+
     const getItems = useCallback(() => {
         if (!itemsResult?.data?.Items?.length) {
             return <NoItemsMessage message={noItemsMessage ?? 'MessageNoItemsAvailable'} />;
@@ -169,6 +193,20 @@ const ItemsView: FC = () => {
                 />
             );
         }
+        if (isContinuous) {
+            return (
+                <ContinuousGrid
+                    firstItems={itemsResult.data.Items}
+                    total={total}
+                    cardOptions={getCardOptions()}
+                    viewType={viewType}
+                    parentId={parentId}
+                    itemType={content?.itemType}
+                    settings={libraryViewSettings}
+                    scrollToIndexRef={scrollToIndexRef}
+                />
+            );
+        }
         return (
             <Cards
                 items={itemsResult?.data?.Items ?? []}
@@ -176,7 +214,12 @@ const ItemsView: FC = () => {
             />
         );
     }, [
-        libraryViewSettings.ViewMode,
+        content?.itemType,
+        isContinuous,
+        libraryViewSettings,
+        parentId,
+        total,
+        viewType,
         itemsResult?.data?.Items,
         getListOptions,
         getCardOptions,
@@ -187,12 +230,19 @@ const ItemsView: FC = () => {
     const itemsContent = useMemo(() => getItems(), [getItems]);
 
     const handleAlphabetChange = useCallback((newValue: string | null | undefined) => {
+        if (newValue && isContinuous && canJumpToLetter(viewType, libraryViewSettings)) {
+            jumpToLetter(newValue).catch(err => {
+                console.error('[ItemsView] failed to jump to letter', err);
+            });
+            return;
+        }
+
         setLibraryViewSettings((prevState) => ({
             ...prevState,
             StartIndex: 0,
             Alphabet: newValue
         }));
-    }, [setLibraryViewSettings]);
+    }, [isContinuous, jumpToLetter, libraryViewSettings, setLibraryViewSettings, viewType]);
 
     const hasSortName = !libraryViewSettings.SortBy.includes(ItemSortBy.Random);
 
@@ -200,7 +250,8 @@ const ItemsView: FC = () => {
         'padded-left padded-right',
         libraryViewSettings.ViewMode === ViewMode.ListView ?
             'vertical-list' :
-            'vertical-wrap'
+            'vertical-wrap',
+        { continuousGrid: isContinuous }
     );
 
     return (
@@ -218,7 +269,7 @@ const ItemsView: FC = () => {
                 <ItemsContainer
                     className={itemsContainerClass}
                     parentId={parentId}
-                    reloadItems={itemsResult?.refetch}
+                    reloadItems={reloadItems}
                     queryKey={allItemsQueryKey}
                 >
                     {itemsContent}

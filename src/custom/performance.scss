@@ -1,6 +1,6 @@
 // Skip layout and paint for off-screen cards in large grids. TV mode is left out because
 // focused cards there draw a glow outside their own box, which this would clip.
-html:not(.layout-tv) .vertical-wrap > .card {
+html:not(.layout-tv) .vertical-wrap:not(.continuousGrid) > .card {
     content-visibility: auto;
     contain-intrinsic-size: auto 20em;
 }

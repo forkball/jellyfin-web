@@ -46,6 +46,7 @@ const LibraryToolbar: FC = () => {
         id: parentId,
         collectionType,
         content,
+        isContinuous,
         isLibraryPath,
         itemsResult,
         viewSettings,
@@ -80,7 +81,7 @@ const LibraryToolbar: FC = () => {
     const paginationEnd = paginationLimit ?
         Math.min(startIndex + paginationLimit, totalRecordCount) :
         totalRecordCount;
-    const isUserPaginationEnabled = paginationLimit > 0;
+    const isUserPaginationEnabled = paginationLimit > 0 && !isContinuous;
     /** True if the data is larger than the page limit */
     const isPaginationRequired = isUserPaginationEnabled && paginationLimit < totalRecordCount;
 
