@@ -63,6 +63,7 @@ const Image: FC<ImageProps> = ({
             <LazyLoadImage
                 key={imgUrl}
                 src={imgUrl}
+                decoding='async'
                 style={{
                     ...imageStyle,
                     objectFit: containImage ? 'contain' : 'cover',

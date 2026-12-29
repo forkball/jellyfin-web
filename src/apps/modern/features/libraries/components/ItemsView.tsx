@@ -183,6 +183,9 @@ const ItemsView: FC = () => {
         noItemsMessage
     ]);
 
+    // Keep the same element while its inputs are the same so that React can skip the whole grid
+    const itemsContent = useMemo(() => getItems(), [getItems]);
+
     const handleAlphabetChange = useCallback((newValue: string | null | undefined) => {
         setLibraryViewSettings((prevState) => ({
             ...prevState,
@@ -218,7 +221,7 @@ const ItemsView: FC = () => {
                     reloadItems={itemsResult?.refetch}
                     queryKey={allItemsQueryKey}
                 >
-                    {getItems()}
+                    {itemsContent}
                 </ItemsContainer>
             )}
         </Box>
