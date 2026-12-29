@@ -1,4 +1,4 @@
-import './emptyState.scss';
+import 'custom/emptyState.scss';
 
 // Kept here instead of in the shared translation files to avoid conflicts with upstream changes
 export const FavoritesText = {
@@ -13,10 +13,10 @@ interface FavoritesContainer extends HTMLElement {
 
 const createMessage = () => {
     const message = document.createElement('div');
-    message.className = 'favoritesEmpty hide';
+    message.className = 'emptyState hide';
 
     const icon = document.createElement('span');
-    icon.className = 'material-icons favorite_border favoritesEmpty-icon';
+    icon.className = 'material-icons favorite_border emptyState-icon';
     icon.setAttribute('aria-hidden', 'true');
 
     const title = document.createElement('h2');

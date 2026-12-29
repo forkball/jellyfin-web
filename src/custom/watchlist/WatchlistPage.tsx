@@ -11,6 +11,7 @@ import { useApi } from 'hooks/useApi';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { CardOptions } from 'types/cardOptions';
 
+import 'custom/emptyState.scss';
 import { useWatchlist } from './api';
 import { getUserItemsKey, splitByWatched, WatchlistText } from './watchlist';
 
@@ -50,12 +51,20 @@ const Message: FC<{ text: string }> = ({ text }) => (
     <Typography className='padded-left padded-right' sx={{ marginY: 4 }}>{text}</Typography>
 );
 
+const EmptyState = () => (
+    <div className='emptyState'>
+        <span className='material-icons bookmark_border emptyState-icon' aria-hidden='true' />
+        <h2>{WatchlistText.EmptyTitle}</h2>
+        <p>{WatchlistText.Empty}</p>
+    </div>
+);
+
 const WatchlistContent = () => {
     const { data: items, isPending, isError } = useWatchlist();
 
     if (isPending) return <Loading />;
     if (isError) return <Message text={WatchlistText.Error} />;
-    if (!items?.length) return <Message text={WatchlistText.Empty} />;
+    if (!items?.length) return <EmptyState />;
 
     const { toWatch, watched } = splitByWatched(items);
     return (

@@ -13,7 +13,7 @@ describe('addFavoritesEmptyState', () => {
         container.parentContainer.classList.toggle('hide', count === 0);
         container.afterRefresh();
     };
-    const isShown = () => !root.querySelector('.favoritesEmpty')?.classList.contains('hide');
+    const isShown = () => !root.querySelector('.emptyState')?.classList.contains('hide');
 
     beforeEach(() => {
         root = document.createElement('div');
