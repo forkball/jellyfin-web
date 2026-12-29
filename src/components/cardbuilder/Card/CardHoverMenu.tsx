@@ -9,6 +9,7 @@ import { playbackManager } from 'components/playback/playbackmanager';
 import { ItemAction } from 'constants/itemAction';
 import { canAddToWatchlist } from 'custom/watchlist/watchlist';
 import WatchlistButton from 'custom/watchlist/WatchlistButton';
+import 'custom/cardHover.scss';
 import PlayedButton from 'elements/emby-playstatebutton/PlayedButton';
 import FavoriteButton from 'elements/emby-ratingbutton/FavoriteButton';
 

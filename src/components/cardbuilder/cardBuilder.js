@@ -28,6 +28,7 @@ import itemShortcuts from '../shortcuts';
 import 'elements/emby-button/paper-icon-button-light';
 
 import './card.scss';
+import 'custom/cardHover.scss';
 import '../guide/programs.scss';
 import {
     getDesiredAspect,
