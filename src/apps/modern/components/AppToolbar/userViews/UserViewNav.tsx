@@ -2,6 +2,7 @@ import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
 import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
+import Bookmark from '@mui/icons-material/Bookmark';
 import Favorite from '@mui/icons-material/Favorite';
 import Button from '@mui/material/Button/Button';
 import Icon from '@mui/material/Icon';
@@ -15,6 +16,7 @@ import { MetaView } from 'apps/modern/constants/metaView';
 import { useAncestors } from 'apps/modern/features/libraries/hooks/api/useAncestors';
 import { isDetailsPath, isLibraryPath } from 'apps/modern/features/libraries/utils/path';
 import { appRouter } from 'components/router/appRouter';
+import { WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
 import { useUserViews } from 'hooks/api/useUserViews';
 import { useApi } from 'hooks/useApi';
 import useCurrentTab from 'hooks/useCurrentTab';
@@ -131,6 +133,16 @@ const UserViewNav = () => {
                 to='/home?tab=1'
             >
                 {globalize.translate(MetaView.Favorites.Name)}
+            </Button>
+
+            <Button
+                variant='text'
+                color={location.pathname === WATCHLIST_PATH ? 'primary' : 'inherit'}
+                startIcon={<Bookmark />}
+                component={Link}
+                to={WATCHLIST_PATH}
+            >
+                {WatchlistText.Title}
             </Button>
 
             {primaryNavItems?.map(navItem => {

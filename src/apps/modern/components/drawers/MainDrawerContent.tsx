@@ -1,3 +1,4 @@
+import Bookmark from '@mui/icons-material/Bookmark';
 import Favorite from '@mui/icons-material/Favorite';
 import Home from '@mui/icons-material/Home';
 import Divider from '@mui/material/Divider';
@@ -13,6 +14,7 @@ import { useLocation } from 'react-router-dom';
 
 import ListItemLink from 'components/ListItemLink';
 import { appRouter } from 'components/router/appRouter';
+import { WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
 import { useUserViews } from 'hooks/api/useUserViews';
 import { useApi } from 'hooks/useApi';
 import { useWebConfig } from 'hooks/useWebConfig';
@@ -51,6 +53,14 @@ const MainDrawerContent = () => {
                             <Favorite />
                         </ListItemIcon>
                         <ListItemText primary={globalize.translate('Favorites')} />
+                    </ListItemLink>
+                </ListItem>
+                <ListItem disablePadding>
+                    <ListItemLink to={WATCHLIST_PATH}>
+                        <ListItemIcon>
+                            <Bookmark />
+                        </ListItemIcon>
+                        <ListItemText primary={WatchlistText.Title} />
                     </ListItemLink>
                 </ListItem>
             </List>

@@ -28,6 +28,7 @@ import itemShortcuts from 'components/shortcuts';
 import { AppFeature } from 'constants/appFeature';
 import { EventType } from 'constants/eventType';
 import { ItemAction } from 'constants/itemAction';
+import { setWatchlistItem } from 'custom/watchlist/detailsButton';
 import globalize from 'lib/globalize';
 import { ServerConnections } from 'lib/jellyfin-apiclient';
 import browser from 'scripts/browser';
@@ -385,6 +386,8 @@ function reloadUserDataButtons(page, item) {
             btnPlaystate.setItem(null);
         }
     }
+
+    setWatchlistItem(page, item);
 
     const btnUserRatings = page.querySelectorAll('.btnUserRating');
 

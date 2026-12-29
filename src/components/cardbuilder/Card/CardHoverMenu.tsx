@@ -7,6 +7,8 @@ import { appRouter } from 'components/router/appRouter';
 import itemHelper from 'components/itemHelper';
 import { playbackManager } from 'components/playback/playbackmanager';
 import { ItemAction } from 'constants/itemAction';
+import { canAddToWatchlist } from 'custom/watchlist/watchlist';
+import WatchlistButton from 'custom/watchlist/WatchlistButton';
 import PlayedButton from 'elements/emby-playstatebutton/PlayedButton';
 import FavoriteButton from 'elements/emby-ratingbutton/FavoriteButton';
 
@@ -67,6 +69,10 @@ const CardHoverMenu: FC<CardHoverMenuProps> = ({
                         itemType={item.Type}
                         queryKey={cardOptions.queryKey}
                     />
+                )}
+
+                {canAddToWatchlist(item) && (
+                    <WatchlistButton className={btnCssClass} item={item} />
                 )}
 
                 {itemHelper.canRate(item) && cardOptions.enableRatingButton !== false && (
