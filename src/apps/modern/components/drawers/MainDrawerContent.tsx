@@ -14,6 +14,7 @@ import { useLocation } from 'react-router-dom';
 
 import ListItemLink from 'components/ListItemLink';
 import { appRouter } from 'components/router/appRouter';
+import { getLibraryName, getNavLibraries } from 'custom/nav/libraries';
 import { WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
 import { useUserViews } from 'hooks/api/useUserViews';
 import { useApi } from 'hooks/useApi';
@@ -27,7 +28,7 @@ const MainDrawerContent = () => {
     const { user } = useApi();
     const location = useLocation();
     const { data: userViewsData } = useUserViews({ userId: user?.Id });
-    const userViews = userViewsData?.Items || [];
+    const userViews = getNavLibraries(userViewsData?.Items || []);
     const webConfig = useWebConfig();
 
     const isHomeSelected = location.pathname === '/home' && (!location.search || location.search === '?tab=0');
@@ -112,7 +113,7 @@ const MainDrawerContent = () => {
                                     <ListItemIcon>
                                         <LibraryIcon item={view} />
                                     </ListItemIcon>
-                                    <ListItemText primary={view.Name} />
+                                    <ListItemText primary={getLibraryName(view)} />
                                 </ListItemLink>
                             </ListItem>
                         ))}

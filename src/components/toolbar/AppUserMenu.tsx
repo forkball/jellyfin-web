@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 
 import { appHost } from 'components/apphost';
 import { AppFeature } from 'constants/appFeature';
+import { getListMenuItems } from 'custom/nav/listMenuItems';
 import { useApi } from 'hooks/useApi';
 import { useQuickConnectEnabled } from 'hooks/useQuickConnect';
 import globalize from 'lib/globalize';
@@ -79,6 +80,9 @@ const AppUserMenu: FC<AppUserMenuProps> = ({
             open={open}
             onClose={onMenuClose}
         >
+            {getListMenuItems(onMenuClose)}
+            <Divider />
+
             <MenuItem
                 component={Link}
                 to={`/userprofile?userId=${user?.Id}`}

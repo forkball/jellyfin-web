@@ -6,6 +6,7 @@ import SectionContainer from 'components/common/SectionContainer';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import { appRouter } from 'components/router/appRouter';
+import { getLibraryName } from 'custom/nav/libraries';
 import { useWatchlist } from 'custom/watchlist/api';
 import { getUserItemsKey, splitByWatched, WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
 import { useUserViews } from 'hooks/api/useUserViews';
@@ -85,7 +86,7 @@ const HomeContent = () => {
                 {libraries.map((library, i) => (
                     <Row
                         key={library.Id}
-                        title={globalize.translate('LatestFromLibrary', library.Name ?? '')}
+                        title={globalize.translate('LatestFromLibrary', getLibraryName(library))}
                         url={appRouter.getRouteUrl(library, { context: library.CollectionType })}
                         items={latest[i]?.data}
                         cardOptions={getLatestCardOptions(library.CollectionType)}
