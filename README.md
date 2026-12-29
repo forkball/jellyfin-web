@@ -4,169 +4,63 @@ Desktop and mobile get a new Home, a watchlist, simpler navigation and a roomier
 
 **Before** is stock jellyfin-web 12.4 with Michael's glassmorphism theme. **After** is the [`custom` branch](https://github.com/forkball/jellyfin-web/tree/custom) with the same theme: 11 commits, 55 files. [See the full code diff](https://github.com/forkball/jellyfin-web/compare/0a580ce8df89...custom).
 
-Click a screenshot to see it full size.
+Click a board to see it full size.
 
-[New Home page](#new-home-page) · [Home rows](#home-rows) · [Simpler navigation](#simpler-navigation) · [Watchlist](#watchlist) · [Readable hover buttons](#readable-hover-buttons) · [Episode list](#episode-list) · [Movie details](#movie-details) · [Library](#library) · [Speed](#speed) · [Known gaps](#known-gaps)
+## 1. Desktop — New Home Page
 
-## New Home page
+Home opens on a featured title you have not watched. It changes every 10 seconds and can be paused. The My Media tiles are gone, since the libraries are in the navigation.
 
-Home opens on a featured title you have not watched, with Play, Info and bookmark buttons. It changes every 10 seconds and can be paused. The My Media tiles are gone, since the libraries are in the navigation.
+Commits: [`7bf9f2829`](https://github.com/forkball/jellyfin-web/commit/7bf9f2829)
 
-Commit: [`7bf9f2829`](https://github.com/forkball/jellyfin-web/commit/7bf9f2829)
+![1. Desktop — New Home Page, before and after](boards/1-desktop-home.jpg)
 
-**Desktop**
+## 2. Desktop — Navigation & Poster Buttons
 
-| Before | After |
-|---|---|
-| <img src="img/home-desktop-before.jpg" width="480" alt="New Home page on Desktop, before"> | <img src="img/home-desktop-after.jpg" width="480" alt="New Home page on Desktop, after"> |
+The top bar has only Movies and Television. Hover buttons are readable on bright posters, shown here on blank white ones as the worst case. Clicking anywhere on a card now opens the title.
 
-**Mobile**
+Commits: [`f4f381fd1`](https://github.com/forkball/jellyfin-web/commit/f4f381fd1), [`12a8438f5`](https://github.com/forkball/jellyfin-web/commit/12a8438f5), [`864621104`](https://github.com/forkball/jellyfin-web/commit/864621104)
 
-| Before | After |
-|---|---|
-| <img src="img/home-mobile-before.jpg" width="260" alt="New Home page on Mobile, before"> | <img src="img/home-mobile-after.jpg" width="260" alt="New Home page on Mobile, after"> |
+![2. Desktop — Navigation & Poster Buttons, before and after](boards/2-desktop-nav-hover.jpg)
 
-**TV** (identical before and after)
+## 3. Desktop — Episode List & Movie Details
 
-<img src="img/home-tv-after.jpg" width="480" alt="New Home page on TV, after">
+Episodes use the full width, and clicking one opens it. Movie and show details get a bookmark button.
 
-## Home rows
+Commits: [`08bcd6c1e`](https://github.com/forkball/jellyfin-web/commit/08bcd6c1e), [`ce21501cb`](https://github.com/forkball/jellyfin-web/commit/ce21501cb)
 
-Further down: Continue Watching, the new Watchlist row, Next Up, then recently added titles for each library.
+![3. Desktop — Episode List & Movie Details, before and after](boards/3-desktop-episodes-details.jpg)
 
-Commit: [`7bf9f2829`](https://github.com/forkball/jellyfin-web/commit/7bf9f2829)
+## 4. Desktop — Library & Watchlist
 
-**Desktop**
+Libraries scroll continuously and keep only the posters near the screen loaded. The watchlist is a new page.
 
-| Before | After |
-|---|---|
-| <img src="img/homerows-desktop-before.jpg" width="480" alt="Home rows on Desktop, before"> | <img src="img/homerows-desktop-after.jpg" width="480" alt="Home rows on Desktop, after"> |
+Commits: [`d84740faf`](https://github.com/forkball/jellyfin-web/commit/d84740faf), [`cd5ee8fae`](https://github.com/forkball/jellyfin-web/commit/cd5ee8fae), [`bc02d7854`](https://github.com/forkball/jellyfin-web/commit/bc02d7854), [`661fadd42`](https://github.com/forkball/jellyfin-web/commit/661fadd42), [`ce21501cb`](https://github.com/forkball/jellyfin-web/commit/ce21501cb)
 
-**Mobile**
+![4. Desktop — Library & Watchlist, before and after](boards/4-desktop-library-watchlist.jpg)
 
-| Before | After |
-|---|---|
-| <img src="img/homerows-mobile-before.jpg" width="260" alt="Home rows on Mobile, before"> | <img src="img/homerows-mobile-after.jpg" width="260" alt="Home rows on Mobile, after"> |
+## 5. Mobile (390x844) — Home, Drawer & Episodes
 
-**TV** (identical before and after)
+The same Home and navigation as on desktop, with tidier episode rows.
 
-<img src="img/homerows-tv-after.jpg" width="480" alt="Home rows on TV, after">
+Commits: [`7bf9f2829`](https://github.com/forkball/jellyfin-web/commit/7bf9f2829), [`f4f381fd1`](https://github.com/forkball/jellyfin-web/commit/f4f381fd1), [`08bcd6c1e`](https://github.com/forkball/jellyfin-web/commit/08bcd6c1e)
 
-## Simpler navigation
+![5. Mobile (390x844) — Home, Drawer & Episodes, before and after](boards/5-mobile-home-drawer-episodes.jpg)
 
-The top bar has only Movies and Television. Watchlist and Favorites moved to the profile menu. The mobile drawer lists the same two libraries, plus both lists.
+## 6. Mobile (390x844) — Rows, Details & Watchlist
 
-Commit: [`f4f381fd1`](https://github.com/forkball/jellyfin-web/commit/f4f381fd1)
+The watchlist on Home, on the details page and as its own page.
 
-**Desktop**
+Commits: [`7bf9f2829`](https://github.com/forkball/jellyfin-web/commit/7bf9f2829), [`ce21501cb`](https://github.com/forkball/jellyfin-web/commit/ce21501cb)
 
-| Before | After |
-|---|---|
-| <img src="img/menu-desktop-before.jpg" width="480" alt="Simpler navigation on Desktop, before"> | <img src="img/menu-desktop-after.jpg" width="480" alt="Simpler navigation on Desktop, after"> |
+![6. Mobile (390x844) — Rows, Details & Watchlist, before and after](boards/6-mobile-rows-details-watchlist.jpg)
 
-**Mobile**
+## 7. TV Mode (1920x1080) — Bookmark Button & Known Gap
 
-| Before | After |
-|---|---|
-| <img src="img/menu-mobile-before.jpg" width="260" alt="Simpler navigation on Mobile, before"> | <img src="img/menu-mobile-after.jpg" width="260" alt="Simpler navigation on Mobile, after"> |
+Home, library and episode list look identical before and after. The bookmark button is new, but the Watchlist page does not open on TV yet.
 
-## Watchlist
+Commits: [`ce21501cb`](https://github.com/forkball/jellyfin-web/commit/ce21501cb)
 
-A new page. Bookmark a movie or show from its poster or details page. Watched titles move to their own section. The list is saved on the server for each user.
-
-Commit: [`ce21501cb`](https://github.com/forkball/jellyfin-web/commit/ce21501cb)
-
-**Desktop** (new, no earlier version)
-
-<img src="img/watchlist-desktop-after.jpg" width="480" alt="Watchlist on Desktop, after">
-
-**Mobile** (new, no earlier version)
-
-<img src="img/watchlist-mobile-after.jpg" width="260" alt="Watchlist on Mobile, after">
-
-**TV** (not available on TV yet)
-
-<img src="img/watchlist-tv-after.jpg" width="480" alt="Watchlist on TV, after">
-
-## Readable hover buttons
-
-White icons disappeared on white posters. There is now a dark fade behind them, plus the new bookmark button. Shown on blank white posters, the worst case. Clicking anywhere on a card, including the text below, now opens the title.
-
-Commits: [`12a8438f5`](https://github.com/forkball/jellyfin-web/commit/12a8438f5), [`864621104`](https://github.com/forkball/jellyfin-web/commit/864621104)
-
-**Desktop**
-
-| Before | After |
-|---|---|
-| <img src="img/hover-desktop-before.jpg" width="480" alt="Readable hover buttons on Desktop, before"> | <img src="img/hover-desktop-after.jpg" width="480" alt="Readable hover buttons on Desktop, after"> |
-
-## Episode list
-
-Episodes were squeezed into half the page. They now use the full width, with descriptions cut to three lines and only the checkmark and menu buttons. Clicking an episode opens it.
-
-Commit: [`08bcd6c1e`](https://github.com/forkball/jellyfin-web/commit/08bcd6c1e)
-
-**Desktop**
-
-| Before | After |
-|---|---|
-| <img src="img/season-desktop-before.jpg" width="480" alt="Episode list on Desktop, before"> | <img src="img/season-desktop-after.jpg" width="480" alt="Episode list on Desktop, after"> |
-
-**Mobile**
-
-| Before | After |
-|---|---|
-| <img src="img/season-mobile-before.jpg" width="260" alt="Episode list on Mobile, before"> | <img src="img/season-mobile-after.jpg" width="260" alt="Episode list on Mobile, after"> |
-
-**TV** (identical before and after)
-
-<img src="img/season-tv-after.jpg" width="480" alt="Episode list on TV, after">
-
-## Movie details
-
-One addition: a bookmark button next to the checkmark. This is the only visible change on TV.
-
-Commit: [`ce21501cb`](https://github.com/forkball/jellyfin-web/commit/ce21501cb)
-
-**Desktop**
-
-| Before | After |
-|---|---|
-| <img src="img/movie-desktop-before.jpg" width="480" alt="Movie details on Desktop, before"> | <img src="img/movie-desktop-after.jpg" width="480" alt="Movie details on Desktop, after"> |
-
-**Mobile**
-
-| Before | After |
-|---|---|
-| <img src="img/movie-mobile-before.jpg" width="260" alt="Movie details on Mobile, before"> | <img src="img/movie-mobile-after.jpg" width="260" alt="Movie details on Mobile, after"> |
-
-**TV**
-
-| Before | After |
-|---|---|
-| <img src="img/movie-tv-before.jpg" width="480" alt="Movie details on TV, before"> | <img src="img/movie-tv-after.jpg" width="480" alt="Movie details on TV, after"> |
-
-## Library
-
-Looks almost the same, but scrolls continuously: the page arrows at the top right are gone. Only the posters near the screen are kept loaded.
-
-Commits: [`d84740faf`](https://github.com/forkball/jellyfin-web/commit/d84740faf), [`cd5ee8fae`](https://github.com/forkball/jellyfin-web/commit/cd5ee8fae), [`bc02d7854`](https://github.com/forkball/jellyfin-web/commit/bc02d7854), [`661fadd42`](https://github.com/forkball/jellyfin-web/commit/661fadd42)
-
-**Desktop**
-
-| Before | After |
-|---|---|
-| <img src="img/library-desktop-before.jpg" width="480" alt="Library on Desktop, before"> | <img src="img/library-desktop-after.jpg" width="480" alt="Library on Desktop, after"> |
-
-**Mobile**
-
-| Before | After |
-|---|---|
-| <img src="img/library-mobile-before.jpg" width="260" alt="Library on Mobile, before"> | <img src="img/library-mobile-after.jpg" width="260" alt="Library on Mobile, after"> |
-
-**TV** (identical before and after)
-
-<img src="img/library-tv-after.jpg" width="480" alt="Library on TV, after">
+![7. TV Mode (1920x1080) — Bookmark Button & Known Gap, before and after](boards/7-tv-details-watchlist.jpg)
 
 ## Speed
 
