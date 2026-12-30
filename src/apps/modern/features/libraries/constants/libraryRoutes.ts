@@ -1,5 +1,6 @@
 import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
 
+import { MOVIE_VIEWS, SHOW_VIEWS } from 'custom/library/views';
 import { LibraryTab } from 'types/libraryTab';
 
 import { LibraryRoute } from '../types/LibraryRoute';
@@ -109,44 +110,7 @@ export const LibraryRoutes: LibraryRoute[] = [
     {
         path: '/movies',
         type: CollectionType.Movies,
-        views: [
-            {
-                index: 0,
-                label: 'Movies',
-                view: LibraryTab.Movies,
-                isDefault: true
-            },
-            {
-                index: 1,
-                label: 'Suggestions',
-                view: LibraryTab.Suggestions
-            },
-            {
-                index: 2,
-                label: 'Favorites',
-                view: LibraryTab.Favorites
-            },
-            {
-                index: 3,
-                label: 'Collections',
-                view: LibraryTab.Collections
-            },
-            {
-                index: 4,
-                label: 'Genres',
-                view: LibraryTab.Genres
-            },
-            {
-                index: 5,
-                label: 'Studios',
-                view: LibraryTab.Studios
-            },
-            {
-                index: 6,
-                label: 'Playlists',
-                view: LibraryTab.Playlists
-            }
-        ]
+        views: MOVIE_VIEWS
     },
     {
         path: '/music',
@@ -198,49 +162,7 @@ export const LibraryRoutes: LibraryRoute[] = [
     {
         path: '/tv',
         type: CollectionType.Tvshows,
-        views: [
-            {
-                index: 0,
-                label: 'Shows',
-                view: LibraryTab.Series,
-                isDefault: true
-            },
-            {
-                index: 1,
-                label: 'Suggestions',
-                view: LibraryTab.Suggestions
-            },
-            {
-                index: 2,
-                label: 'TabUpcoming',
-                view: LibraryTab.Upcoming
-            },
-            {
-                index: 3,
-                label: 'Genres',
-                view: LibraryTab.Genres
-            },
-            {
-                index: 4,
-                label: 'TabNetworks',
-                view: LibraryTab.Studios
-            },
-            {
-                index: 5,
-                label: 'Episodes',
-                view: LibraryTab.Episodes
-            },
-            {
-                index: 6,
-                label: 'Collections',
-                view: LibraryTab.Collections
-            },
-            {
-                index: 7,
-                label: 'Playlists',
-                view: LibraryTab.Playlists
-            }
-        ]
+        views: SHOW_VIEWS
     },
     {
         path: '/homevideos',

@@ -61,6 +61,11 @@ const studiosTabContent: LibraryTabContent = {
     isBtnSortEnabled: false
 };
 
+const homeTabContent: LibraryTabContent = {
+    viewType: LibraryTab.Home,
+    collectionType: CollectionType.Movies
+};
+
 const moviesViews: Record<number, LibraryTabContent> = {
     0: moviesTabContent,
     1: suggestionsTabContent,
@@ -68,7 +73,8 @@ const moviesViews: Record<number, LibraryTabContent> = {
     3: collectionsTabContent,
     4: genresTabContent,
     5: studiosTabContent,
-    6: playlistsTabContent
+    6: playlistsTabContent,
+    7: homeTabContent
 };
 
 export default moviesViews;

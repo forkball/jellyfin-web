@@ -1,47 +1,22 @@
 import Box from '@mui/material/Box';
-import React, { type FC, useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 
 import { clearBackdrop } from 'components/backdrop/backdrop';
-import SectionContainer from 'components/common/SectionContainer';
 import Loading from 'components/loading/LoadingComponent';
 import Page from 'components/Page';
 import { appRouter } from 'components/router/appRouter';
 import { getLibraryName } from 'custom/nav/libraries';
 import { useWatchlist } from 'custom/watchlist/api';
-import { getUserItemsKey, splitByWatched, WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
+import { splitByWatched, WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
 import { useUserViews } from 'hooks/api/useUserViews';
 import { useApi } from 'hooks/useApi';
 import globalize from 'lib/globalize';
 import * as userSettings from 'scripts/settings/userSettings';
-import type { ItemDto } from 'types/base/models/item-dto';
-import type { CardOptions } from 'types/cardOptions';
 
 import { useContinueWatching, useFeatured, useLatest, useNextUp } from './api';
 import Hero from './Hero';
+import Row from './Row';
 import { getLatestCardOptions, getLatestLibraries, getWideCardOptions, POSTER_CARD_OPTIONS } from './rows';
-
-interface RowProps {
-    title: string;
-    url?: string;
-    items: ItemDto[] | undefined;
-    cardOptions: CardOptions;
-}
-
-const Row: FC<RowProps> = ({ title, url, items, cardOptions }) => {
-    const { user, __legacyApiClient__ } = useApi();
-    const queryKey = useMemo(() => getUserItemsKey(user?.Id), [ user?.Id ]);
-
-    if (!items?.length) return null;
-
-    return (
-        <SectionContainer
-            sectionHeaderProps={{ title, url }}
-            itemsContainerProps={{ queryKey }}
-            items={items}
-            cardOptions={{ ...cardOptions, queryKey, serverId: __legacyApiClient__?.serverId() }}
-        />
-    );
-};
 
 const HomeContent = () => {
     const { user } = useApi();

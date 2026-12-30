@@ -1,0 +1,9 @@
+// Sit behind both toolbars: the main one, and the one with the library menu
+.libraryHome .homeHero {
+    margin-top: -96px;
+}
+
+// Keeps the scrollbar steady while the rows further down are not loaded yet
+.libraryHome-pendingRow {
+    min-height: 20rem;
+}

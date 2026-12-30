@@ -6,6 +6,7 @@ import viewsByKind from 'apps/modern/features/libraries/constants/views';
 import Page from 'components/Page';
 import useCurrentTab from 'hooks/useCurrentTab';
 import { useUserViews } from 'hooks/api/useUserViews';
+import { LibraryTab } from 'types/libraryTab';
 
 import PageTabContent from './PageTabContent';
 
@@ -56,7 +57,7 @@ const LibraryPage: FC<LibraryPageProps> = ({
             key={libraryId}
             id={PAGE_IDS[type]}
             className={'mainAnimatedPage libraryPage pageWithAbsoluteTabs withTabs'}
-            backDropType={PAGE_BACKDROPS[type]}
+            backDropType={currentTab.viewType === LibraryTab.Home ? undefined : PAGE_BACKDROPS[type]}
             title={libraryName || undefined}
         >
             <PageTabContent
