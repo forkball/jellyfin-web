@@ -10,12 +10,13 @@ import { appRouter } from 'components/router/appRouter';
 import { useFeatured } from 'custom/home/api';
 import Hero from 'custom/home/Hero';
 import Row from 'custom/home/Row';
-import { POSTER_CARD_OPTIONS } from 'custom/home/rows';
+import { getWideCardOptions, POSTER_CARD_OPTIONS } from 'custom/home/rows';
 import { WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
 import globalize from 'lib/globalize';
+import * as userSettings from 'scripts/settings/userSettings';
 import type { ItemDto } from 'types/base/models/item-dto';
 
-import { type LibraryRef, useGenreItems, useLibraryGenres, useLibraryWatchlist, useRecentlyAdded, useRecentlyWatched } from './api';
+import { type LibraryRef, useContinueWatching, useGenreItems, useLibraryGenres, useLibraryWatchlist, useRecentlyAdded } from './api';
 
 import './libraryHome.scss';
 
@@ -57,7 +58,7 @@ const LibraryHome: FC<LibraryHomeProps> = ({ parentId, collectionType }) => {
     }), [ collectionType, parentId ]);
 
     const featured = useFeatured(library);
-    const recentlyWatched = useRecentlyWatched(library);
+    const continueWatching = useContinueWatching(library);
     const watchlist = useLibraryWatchlist(library);
     const recentlyAdded = useRecentlyAdded(library);
     const { data: genres } = useLibraryGenres(library);
@@ -67,14 +68,18 @@ const LibraryHome: FC<LibraryHomeProps> = ({ parentId, collectionType }) => {
     }, []);
 
     // Show the first rows together, so that they do not push each other down while loading
-    if (featured.isPending || recentlyWatched.isPending || watchlist.isPending || recentlyAdded.isPending) {
+    if (featured.isPending || continueWatching.isPending || watchlist.isPending || recentlyAdded.isPending) {
         return <Loading />;
     }
 
     return (
         <Box className='libraryHome padded-bottom-page'>
             <Hero items={featured.items} />
-            <Row title={globalize.translate('RecentlyWatched')} items={recentlyWatched.data} cardOptions={POSTER_CARD_OPTIONS} />
+            <Row
+                title={globalize.translate('HeaderContinueWatching')}
+                items={continueWatching.data}
+                cardOptions={getWideCardOptions(userSettings.useEpisodeImagesInNextUpAndResume())}
+            />
             <Row
                 title={WatchlistText.Title}
                 url={`#${WATCHLIST_PATH}`}

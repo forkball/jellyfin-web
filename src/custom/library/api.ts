@@ -8,16 +8,18 @@ import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-
 import { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order';
 import { getGenreApi } from '@jellyfin/sdk/lib/utils/api/genre-api';
 import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
+import { getShowApi } from '@jellyfin/sdk/lib/utils/api/show-api';
 import { useQuery } from '@tanstack/react-query';
 
+import { getNextUpCutoff } from 'custom/home/api';
 import { getUserItemsKey } from 'custom/watchlist/watchlist';
 import { useApi } from 'hooks/useApi';
+import * as userSettings from 'scripts/settings/userSettings';
 import type { ItemDto } from 'types/base/models/item-dto';
 
-import { getPlayed, getRecentSeriesIds, sortByIds } from './recent';
+import { getContinueWatching } from './continueWatching';
 
 const ROW_LIMIT = 20;
-const RECENT_EPISODES = 100;
 
 export interface LibraryRef {
     id: string;
@@ -48,15 +50,21 @@ const getItems = async (api: Api, params: LibraryApiGetItemsRequest, signal: Abo
     return (data.Items ?? []) as ItemDto[];
 };
 
-/** Gets the movies or shows that were watched last, also when they are not finished. */
-export const useRecentlyWatched = (library: LibraryRef) => useRow('RecentlyWatched', library, async (api, params, signal) => {
-    const recent = { ...params, sortBy: [ ItemSortBy.DatePlayed ], sortOrder: [ SortOrder.Descending ] };
-    if (library.itemType !== BaseItemKind.Series) return getPlayed(await getItems(api, recent, signal));
-
-    const episodes = await getItems(api, { ...recent, includeItemTypes: [ BaseItemKind.Episode ], limit: RECENT_EPISODES }, signal);
-    const ids = getRecentSeriesIds(episodes, ROW_LIMIT);
-    if (!ids.length) return [];
-    return sortByIds(await getItems(api, { ...params, parentId: undefined, ids }, signal), ids);
+/** Gets what was started and not finished, the last one watched first. For shows also the episode to watch next. */
+export const useContinueWatching = (library: LibraryRef) => useRow('ContinueWatching', library, async (api, params, signal) => {
+    const isShows = library.itemType === BaseItemKind.Series;
+    const { userId, parentId, limit, fields, imageTypeLimit, enableTotalRecordCount } = params;
+    const row = { userId, parentId, limit, fields, imageTypeLimit, enableTotalRecordCount, enableImageTypes: [ ImageType.Primary, ImageType.Backdrop, ImageType.Thumb ] };
+    const [ unfinished, nextUp ] = await Promise.all([
+        getLibraryApi(api).getResumeItems({ ...row, includeItemTypes: [ isShows ? BaseItemKind.Episode : BaseItemKind.Movie ] }, { signal }),
+        isShows ? getShowApi(api).getNextUp({
+            ...row,
+            nextUpDateCutoff: getNextUpCutoff(),
+            enableResumable: false,
+            enableRewatching: userSettings.enableRewatchingInNextUp()
+        }, { signal }) : undefined
+    ]);
+    return getContinueWatching((unfinished.data.Items ?? []) as ItemDto[], (nextUp?.data.Items ?? []) as ItemDto[], ROW_LIMIT);
 });
 
 export const useLibraryWatchlist = (library: LibraryRef) => useRow('Watchlist', library, (api, params, signal) => getItems(api, {
