@@ -1,5 +1,6 @@
+import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
 import Box from '@mui/material/Box';
-import React, { useEffect, useMemo } from 'react';
+import React, { type FC, useEffect, useMemo } from 'react';
 
 import { clearBackdrop } from 'components/backdrop/backdrop';
 import Loading from 'components/loading/LoadingComponent';
@@ -15,8 +16,25 @@ import * as userSettings from 'scripts/settings/userSettings';
 
 import { useContinueWatching, useFeatured, useLatest, useNextUp } from './api';
 import Hero from './Hero';
+import LazyRow, { useLazyRow } from './LazyRow';
 import Row from './Row';
 import { getLatestCardOptions, getLatestLibraries, getWideCardOptions, POSTER_CARD_OPTIONS } from './rows';
+
+const LatestRow: FC<{ library: BaseItemDto }> = ({ library }) => {
+    const { rowRef, isNear } = useLazyRow();
+    const { data: items, isPending } = useLatest(library.Id, isNear);
+
+    return (
+        <LazyRow
+            rowRef={rowRef}
+            isPending={isPending}
+            title={globalize.translate('LatestFromLibrary', getLibraryName(library))}
+            url={appRouter.getRouteUrl(library, { context: library.CollectionType })}
+            items={items}
+            cardOptions={getLatestCardOptions(library.CollectionType)}
+        />
+    );
+};
 
 const HomeContent = () => {
     const { user } = useApi();
@@ -29,12 +47,12 @@ const HomeContent = () => {
     const libraries = useMemo(() => (
         getLatestLibraries(views?.Items ?? [], user?.Configuration?.LatestItemsExcludes ?? [])
     ), [ user?.Configuration?.LatestItemsExcludes, views?.Items ]);
-    const latest = useLatest(libraries);
 
-    // Show the first rows together, so that they do not push each other down while loading
-    if (featured.isPending || continueWatching.isPending || watchlist.isPending || nextUp.isPending) {
-        return <Loading />;
-    }
+    if (featured.isPending) return <Loading />;
+
+    // Each row waits for the ones above it, so that they do not push each other down while loading
+    const isWatchlistReady = !continueWatching.isPending && !watchlist.isPending;
+    const isNextUpReady = isWatchlistReady && !nextUp.isPending;
 
     const wideCardOptions = getWideCardOptions(userSettings.useEpisodeImagesInNextUpAndResume());
 
@@ -50,23 +68,15 @@ const HomeContent = () => {
                 <Row
                     title={WatchlistText.Title}
                     url={`#${WATCHLIST_PATH}`}
-                    items={splitByWatched(watchlist.data ?? []).toWatch}
+                    items={isWatchlistReady ? splitByWatched(watchlist.data ?? []).toWatch : undefined}
                     cardOptions={POSTER_CARD_OPTIONS}
                 />
                 <Row
                     title={globalize.translate('NextUp')}
-                    items={nextUp.data}
+                    items={isNextUpReady ? nextUp.data : undefined}
                     cardOptions={wideCardOptions}
                 />
-                {libraries.map((library, i) => (
-                    <Row
-                        key={library.Id}
-                        title={globalize.translate('LatestFromLibrary', getLibraryName(library))}
-                        url={appRouter.getRouteUrl(library, { context: library.CollectionType })}
-                        items={latest[i]?.data}
-                        cardOptions={getLatestCardOptions(library.CollectionType)}
-                    />
-                ))}
+                {isNextUpReady && libraries.map(library => <LatestRow key={library.Id} library={library} />)}
             </Box>
         </>
     );

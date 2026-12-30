@@ -2,13 +2,13 @@ import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-ite
 import { CollectionType } from '@jellyfin/sdk/lib/generated-client/models/collection-type';
 import Box from '@mui/material/Box';
 import React, { type FC, useEffect, useMemo } from 'react';
-import { useIntersectionObserver } from 'usehooks-ts';
 
 import { clearBackdrop } from 'components/backdrop/backdrop';
 import Loading from 'components/loading/LoadingComponent';
 import { appRouter } from 'components/router/appRouter';
 import { useFeatured } from 'custom/home/api';
 import Hero from 'custom/home/Hero';
+import LazyRow, { useLazyRow } from 'custom/home/LazyRow';
 import Row from 'custom/home/Row';
 import { getWideCardOptions, POSTER_CARD_OPTIONS } from 'custom/home/rows';
 import { WATCHLIST_PATH, WatchlistText } from 'custom/watchlist/watchlist';
@@ -28,20 +28,19 @@ interface GenreRowProps {
     genre: ItemDto;
 }
 
-/** Loads its titles when it is about to scroll into view. */
 const GenreRow: FC<GenreRowProps> = ({ library, collectionType, genre }) => {
-    const { ref, isIntersecting } = useIntersectionObserver({ rootMargin: '600px', freezeOnceVisible: true });
-    const { data: items, isPending } = useGenreItems(library, genre.Id ?? '', isIntersecting);
+    const { rowRef, isNear } = useLazyRow();
+    const { data: items, isPending } = useGenreItems(library, genre.Id ?? '', isNear);
 
     return (
-        <div ref={ref} className={isPending ? 'libraryHome-pendingRow' : undefined}>
-            <Row
-                title={genre.Name ?? ''}
-                url={appRouter.getRouteUrl(genre, { context: collectionType, parentId: library.id })}
-                items={items}
-                cardOptions={POSTER_CARD_OPTIONS}
-            />
-        </div>
+        <LazyRow
+            rowRef={rowRef}
+            isPending={isPending}
+            title={genre.Name ?? ''}
+            url={appRouter.getRouteUrl(genre, { context: collectionType, parentId: library.id })}
+            items={items}
+            cardOptions={POSTER_CARD_OPTIONS}
+        />
     );
 };
 
@@ -67,10 +66,11 @@ const LibraryHome: FC<LibraryHomeProps> = ({ parentId, collectionType }) => {
         clearBackdrop();
     }, []);
 
-    // Show the first rows together, so that they do not push each other down while loading
-    if (featured.isPending || continueWatching.isPending || watchlist.isPending || recentlyAdded.isPending) {
-        return <Loading />;
-    }
+    if (featured.isPending) return <Loading />;
+
+    // Each row waits for the ones above it, so that they do not push each other down while loading
+    const isWatchlistReady = !continueWatching.isPending && !watchlist.isPending;
+    const isRecentlyAddedReady = isWatchlistReady && !recentlyAdded.isPending;
 
     return (
         <Box className='libraryHome padded-bottom-page'>
@@ -83,11 +83,11 @@ const LibraryHome: FC<LibraryHomeProps> = ({ parentId, collectionType }) => {
             <Row
                 title={WatchlistText.Title}
                 url={`#${WATCHLIST_PATH}`}
-                items={watchlist.data}
+                items={isWatchlistReady ? watchlist.data : undefined}
                 cardOptions={POSTER_CARD_OPTIONS}
             />
-            <Row title={RECENTLY_ADDED} items={recentlyAdded.data} cardOptions={POSTER_CARD_OPTIONS} />
-            {genres?.map(genre => (
+            <Row title={RECENTLY_ADDED} items={isRecentlyAddedReady ? recentlyAdded.data : undefined} cardOptions={POSTER_CARD_OPTIONS} />
+            {isRecentlyAddedReady && genres?.map(genre => (
                 <GenreRow key={genre.Id} library={library} collectionType={collectionType} genre={genre} />
             ))}
         </Box>
