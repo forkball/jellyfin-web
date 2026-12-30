@@ -89,18 +89,23 @@ export const useContinueWatching = () => {
     });
 };
 
+/** The next episode of a show that was last watched before this date is left out. */
+export const getNextUpCutoff = () => {
+    const oldest = new Date();
+    oldest.setDate(oldest.getDate() - userSettings.maxDaysForNextUp());
+    return toIsoDateOnlyString(oldest);
+};
+
 export const useNextUp = () => {
     const { api, user } = useApi();
     return useQuery({
         queryKey: [ ...getUserItemsKey(user?.Id), 'NextUp' ],
         queryFn: async ({ signal }) => {
-            const oldest = new Date();
-            oldest.setDate(oldest.getDate() - userSettings.maxDaysForNextUp());
             const { data } = await getShowApi(api!).getNextUp({
                 ...ROW_IMAGES,
                 userId: user!.Id,
                 limit: ROW_LIMIT,
-                nextUpDateCutoff: toIsoDateOnlyString(oldest),
+                nextUpDateCutoff: getNextUpCutoff(),
                 enableResumable: false,
                 enableRewatching: userSettings.enableRewatchingInNextUp(),
                 enableTotalRecordCount: false
