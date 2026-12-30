@@ -1,0 +1,4 @@
+// Keeps the scrollbar steady while the rows further down are not loaded yet
+.lazyRow-pending {
+    min-height: 20rem;
+}

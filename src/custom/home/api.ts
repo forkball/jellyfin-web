@@ -1,4 +1,3 @@
-import type { BaseItemDto } from '@jellyfin/sdk/lib/generated-client/models/base-item-dto';
 import { BaseItemKind } from '@jellyfin/sdk/lib/generated-client/models/base-item-kind';
 import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
 import { ItemFields } from '@jellyfin/sdk/lib/generated-client/models/item-fields';
@@ -7,7 +6,7 @@ import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-
 import { MediaType } from '@jellyfin/sdk/lib/generated-client/models/media-type';
 import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
 import { getShowApi } from '@jellyfin/sdk/lib/utils/api/show-api';
-import { useQueries, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { getUserItemsKey } from 'custom/watchlist/watchlist';
 import { useApi } from 'hooks/useApi';
@@ -116,22 +115,20 @@ export const useNextUp = () => {
     });
 };
 
-/** Gets the newest items of each library, in the order of the libraries. */
-export const useLatest = (libraries: BaseItemDto[]) => {
+/** Gets the newest items of a library. */
+export const useLatest = (libraryId: string | undefined, isEnabled: boolean) => {
     const { api, user } = useApi();
-    return useQueries({
-        queries: libraries.map(library => ({
-            queryKey: [ ...getUserItemsKey(user?.Id), 'Latest', library.Id ],
-            queryFn: async ({ signal }: { signal: AbortSignal }) => {
-                const { data } = await getLibraryApi(api!).getLatestMedia({
-                    ...ROW_IMAGES,
-                    userId: user!.Id,
-                    parentId: library.Id,
-                    limit: ROW_LIMIT
-                }, { signal });
-                return data as ItemDto[];
-            },
-            enabled: !!api && !!user?.Id
-        }))
+    return useQuery({
+        queryKey: [ ...getUserItemsKey(user?.Id), 'Latest', libraryId ],
+        queryFn: async ({ signal }) => {
+            const { data } = await getLibraryApi(api!).getLatestMedia({
+                ...ROW_IMAGES,
+                userId: user!.Id,
+                parentId: libraryId,
+                limit: ROW_LIMIT
+            }, { signal });
+            return data as ItemDto[];
+        },
+        enabled: isEnabled && !!api && !!user?.Id
     });
 };

@@ -6,7 +6,7 @@ import { useApi } from 'hooks/useApi';
 import type { ItemDto } from 'types/base/models/item-dto';
 import type { CardOptions } from 'types/cardOptions';
 
-interface RowProps {
+export interface RowProps {
     title: string;
     url?: string;
     items: ItemDto[] | undefined;
