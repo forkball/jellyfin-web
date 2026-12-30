@@ -16,6 +16,5 @@ export const MOVIE_VIEWS: LibraryRoute['views'] = [
 export const SHOW_VIEWS: LibraryRoute['views'] = [
     { index: 8, label: 'Browse', view: LibraryTab.Home, isDefault: true },
     { index: 0, label: 'Shows', text: 'All shows', view: LibraryTab.Series },
-    { index: 5, label: 'Episodes', view: LibraryTab.Episodes },
     { index: 6, label: 'Collections', view: LibraryTab.Collections }
 ];
