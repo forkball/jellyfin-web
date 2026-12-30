@@ -4,6 +4,8 @@ import { LibraryTab } from 'types/libraryTab';
 interface LibraryViewDefinition {
     index: number
     label: string
+    /** Shown instead of the label, for text without a translation */
+    text?: string
     view: LibraryTab
     isDefault?: boolean
 }

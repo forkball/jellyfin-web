@@ -69,6 +69,11 @@ const playlistsTabContent: LibraryTabContent = {
     itemType: [BaseItemKind.Playlist]
 };
 
+const homeTabContent: LibraryTabContent = {
+    viewType: LibraryTab.Home,
+    collectionType: CollectionType.Tvshows
+};
+
 const tvShowsViews: Record<number, LibraryTabContent> = {
     0: seriesTabContent,
     1: suggestionsTabContent,
@@ -77,7 +82,8 @@ const tvShowsViews: Record<number, LibraryTabContent> = {
     4: studiosTabContent,
     5: episodesTabContent,
     6: collectionsTabContent,
-    7: playlistsTabContent
+    7: playlistsTabContent,
+    8: homeTabContent
 };
 
 export default tvShowsViews;

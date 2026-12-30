@@ -30,7 +30,9 @@ const LibraryViewMenu: FC = () => {
     }, []);
 
     const currentRoute = LibraryRoutes.find(({ path }) => path === location.pathname);
-    const currentTab = currentRoute?.views.find(({ index }) => index === activeTab);
+    const currentTab = currentRoute?.views.find(({ index }) => index === activeTab)
+        // Views without a menu entry still need the menu to leave them
+        ?? currentRoute?.views.find(({ isDefault }) => isDefault);
 
     if (!currentTab) return null;
 
@@ -46,7 +48,7 @@ const LibraryViewMenu: FC = () => {
                 onClick={onMenuButtonClick}
             >
                 <Typography variant='h2' component='span'>
-                    {globalize.translate(currentTab.label)}
+                    {currentTab.text ?? globalize.translate(currentTab.label)}
                 </Typography>
             </Button>
 
@@ -68,7 +70,7 @@ const LibraryViewMenu: FC = () => {
                         }}
                         selected={tab.index === currentTab.index}
                     >
-                        {globalize.translate(tab.label)}
+                        {tab.text ?? globalize.translate(tab.label)}
                     </MenuItem>
                 ))}
             </Menu>

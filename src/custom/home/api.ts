@@ -27,18 +27,19 @@ const ROW_IMAGES = {
     enableImageTypes: [ ImageType.Primary, ImageType.Backdrop, ImageType.Thumb ]
 };
 
-/** Gets a few random unwatched movies and shows to feature. */
-export const useFeatured = () => {
+/** Gets a few random unwatched titles to feature, from one library or from all movies and shows. */
+export const useFeatured = (library?: { id: string, itemType: BaseItemKind }) => {
     const { api, user } = useApi();
 
     // The picks are kept apart from the items so that updating an item does not pick new ones
     const { data: ids, isPending: isPicking } = useQuery({
-        queryKey: [ 'Featured', user?.Id ],
+        queryKey: [ 'Featured', user?.Id, library?.id ],
         queryFn: async ({ signal }) => {
             const { data } = await getLibraryApi(api!).getItems({
                 userId: user!.Id,
                 recursive: true,
-                includeItemTypes: [ BaseItemKind.Movie, BaseItemKind.Series ],
+                parentId: library?.id,
+                includeItemTypes: library ? [ library.itemType ] : [ BaseItemKind.Movie, BaseItemKind.Series ],
                 filters: [ ItemFilter.IsUnplayed ],
                 imageTypes: [ ImageType.Backdrop ],
                 sortBy: [ ItemSortBy.Random ],

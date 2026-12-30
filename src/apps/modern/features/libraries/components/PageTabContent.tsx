@@ -1,5 +1,6 @@
 import React, { type FC } from 'react';
 
+import LibraryHome from 'custom/library/LibraryHome';
 import type { ParentId } from 'types/library';
 import { LibraryTab } from 'types/libraryTab';
 import type { LibraryTabContent } from 'types/libraryTabContent';
@@ -17,6 +18,12 @@ interface PageTabContentProps {
 }
 
 const PageTabContent: FC<PageTabContentProps> = ({ parentId, currentTab }) => {
+    if (currentTab.viewType === LibraryTab.Home) {
+        return parentId && currentTab.collectionType ?
+            <LibraryHome parentId={parentId} collectionType={currentTab.collectionType} /> :
+            null;
+    }
+
     if (currentTab.viewType === LibraryTab.Suggestions) {
         return (
             <SuggestionsSectionView

@@ -34,6 +34,7 @@ import { getDefaultLibraryViewSettings } from '../utils/settings';
 const MENU_ONLY_VIEWS = [
     LibraryTab.Genres,
     LibraryTab.Guide,
+    LibraryTab.Home,
     LibraryTab.Suggestions,
     LibraryTab.Programs,
     LibraryTab.Recordings,
